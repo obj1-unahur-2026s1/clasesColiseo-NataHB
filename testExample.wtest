@@ -1,9 +1,29 @@
-import example.pepita
+import example.*
 
-describe "group of tests for pepita" {
-
-  test "pepita has initial energy" {
-    assert.equals(100, pepita.energy())
+    const espada = new ArmaDeFilo(filo=1, longitud=40)
+    const maza = new ArmaContundente(peso=20)
+    const casco = new Casco()
+    const escudo = new Escudo()
+    const gladiador1 = new Mirmillon(fuerzaPromedio=1, arma=espada, armadura=casco)
+    const gladiador2 = new Dimachaerus(destreza=10, armas=[maza])
+    const gladiador3 = new Mirmillon(fuerzaPromedio=20, arma=espada, armadura=escudo)
+    const gladiador4 = new Dimachaerus(destreza=10, armas=[maza])
+    const grupo1 = gladiador1.crearGrupoCon(gladiador2)
+    const grupo2 = new GrupoGladiadores(nombreDelGrupo="Grupo 2", gladiadores=[gladiador3, gladiador4], cantidadDePeleas=0)
+  
+describe "group of tests" {
+  test "combate en el coliseo" {
+    coliseo.pelearGrupos(grupo1,grupo2)
+    assert.equals(1, grupo2.cantidadDePeleas())
   }
 
+  test "curar a un gladiador" {
+    gladiador1.curar()
+    assert.equals(100, gladiador1.nivelDevida())
+    
+  }
+
+  test "gladiador mas fuerte vivo" {
+    assert.equals(gladiador1, grupo1.gladiadorMasFuerteVivo())
+  }
 }
